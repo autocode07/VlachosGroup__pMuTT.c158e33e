@@ -139,26 +139,6 @@ class Nasa(EmpiricalBase):
 
         .. _`numpy.ndarray`: https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html
         """
-        if _is_iterable(T):
-            CpoR = np.zeros(len(T))
-            for i, T_i in enumerate(T):
-                a = self.get_a(T_i)
-                CpoR[i] = get_nasa_CpoR(a=a, T=T_i) \
-                    + np.sum(_get_mix_quantity(self.misc_models,
-                                               method_name='get_CpoR',
-                                               raise_error=raise_error,
-                                               raise_warning=raise_warning,
-                                               default_value=0.,
-                                               T=T_i, **kwargs))
-        else:
-            a = self.get_a(T=T)
-            CpoR = get_nasa_CpoR(a=a, T=T) \
-                + np.sum(_get_mix_quantity(self.misc_models,
-                                           method_name='get_CpoR',
-                                           raise_error=raise_error,
-                                           raise_warning=raise_warning,
-                                           default_value=0.,
-                                           T=T, **kwargs))
         return CpoR
 
     def get_Cp(self, T, units, raise_error=True, raise_warning=True, **kwargs):
