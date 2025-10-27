@@ -647,13 +647,7 @@ def _is_iterable(val):
     if isinstance(val, str):
         return False
     else:
-        # If it's not a string, check if it's iterable
-        try:
-            iter(val)
-        except TypeError:
-            return False
-        else:
-            return True
+        pass
 
 
 def _get_mode_quantity(mode,
